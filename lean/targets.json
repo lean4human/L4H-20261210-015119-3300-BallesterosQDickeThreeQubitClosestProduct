@@ -24,6 +24,30 @@
           "value": "本题检验在求三量子比特单激发 q-Dicke 态的最大乘积态重叠时，能否把搜索范围缩到 q-对称子空间。"
         }
       },
+      "review": {
+        "boundary_cases": "At q = 1 the denominator is sqrt(3) and the generators reduce to the ordinary Dicke basis. The target uses q > 0, ensuring that inversion and normalization are well-defined throughout the admissible domain.",
+        "correspondence": {
+          "conclusion": "For each admissible q the target requires a unit-factor product in the q-symmetric span whose ordinary overlap modulus with the one-excitation state is at least that of every unit-factor product.",
+          "correspondence": "The frozen EuclideanSpace model indexes the tensor basis by three Fin 2 coordinates. The coefficients, complex span, ordinary overlap and order of universal and existential quantifiers agree with the manuscript and its paper specialization.",
+          "definitions": "Eqs. (45), (61)–(63), the span sentence in Example 5 and Eq. (125) fix the q-number, the two middle Dicke states, the four generators of the subspace and the tensor of local factors.",
+          "hypotheses": "The deformation parameter is positive and real, including the undeformed limit. Each of the three complex local factors is unit for the witness and each competitor, with the standard norm as in the optimization following Eq. (125).",
+          "reviewer": "site-review-hiUNF211BiJEk_-18NbcH0aUHfah90f8JaNDI9NS9iQ",
+          "scope": "The registered positive assertion concerns exactly three qubits and one excitation. The original contains the general conjecture and discusses analytic entanglement values separately. The fixed TrureTuring declaration refutes the registered assertion.",
+          "source_statement": "The paragraph following Eq. (128) in arXiv:2503.23554v3, §VIII.A, p. 29 extends the preceding closest-product assertion conjecturally to arbitrary q-Dicke states. The registered question takes the instance fixed in issue #21970."
+        },
+        "dependencies": "Target.lean imports Mathlib for complex Euclidean spaces, the standard inner product, square roots and the complex submodule span. The pinned TrureTuring refutation is a separate proof citation.",
+        "domains": "The witness and comparison factors lie in the standard complex Euclidean space of dimension two. Their product and the q-symmetric span lie in the complex Euclidean space indexed by three binary coordinates.",
+        "evidence": {
+          "audit_sha256": "1c73bf717850e54d7a7407a1d2ab631a0e52220517aea764008206ef8b00fda3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3f40f7eb1fbbae5486b388d26ced657021f393f539ff31dae5ebb9b5e4f55df7"
+        },
+        "nonvacuity": "Positive real parameters exist. Products of three unit basis vectors provide competitors, and 000 and 111 are products in the q-symmetric span for each admissible parameter. The target tests whether optimality and subspace membership are attained together.",
+        "preparer": "site-publication-df0d8198957b957b2bba2763fd86866ffba985f9",
+        "reviewer": "site-review-hiUNF211BiJEk_-18NbcH0aUHfah90f8JaNDI9NS9iQ",
+        "source_sha256": "bcb2bb4a806f4e938a8ec9b9f95dd5b214966b870dbf74f1fa27e3703a160559",
+        "target_digest": "bcd818ce026c38e09626cfc8e4b2f73574de19e448f9c67e9503725a9197f197"
+      },
       "source": {
         "authors": [
           "Angel Ballesteros",
@@ -37,7 +61,7 @@
         "revision": "df0d8198957b957b2bba2763fd86866ffba985f9",
         "sha256": "bcb2bb4a806f4e938a8ec9b9f95dd5b214966b870dbf74f1fa27e3703a160559"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bcd818ce026c38e09626cfc8e4b2f73574de19e448f9c67e9503725a9197f197"
     }
   }
