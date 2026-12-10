@@ -19,7 +19,7 @@
           "value": "The conjecture tests whether the search for an optimal product overlap can be restricted to the q-symmetric subspace for the three-qubit, one-excitation q-Dicke state."
         },
         "zh": {
-          "statement": "在三量子比特希尔伯特空间 $(\\mathbb C^2)^{\\otimes 3}$ 中，记 $|0\\rangle=|\\downarrow\\rangle$、$|1\\rangle=|\\uparrow\\rangle$。对每个正实数 $q$，定义单激发和双激发 q-Dicke 向量\n\n$$\n\\begin{aligned}\nD_1(q)&=\\frac{\\sqrt q\\,|001\\rangle+|010\\rangle+q^{-1/2}|100\\rangle}{\\sqrt{q+1+q^{-1}}},\\\\\nD_2(q)&=\\frac{\\sqrt q\\,|011\\rangle+|101\\rangle+q^{-1/2}|110\\rangle}{\\sqrt{q+1+q^{-1}}}.\n\\end{aligned}\n$$\n\n记 q-对称子空间为\n\n$$\nS_q=\\operatorname{span}_{\\mathbb C}\\{|000\\rangle,D_1(q),D_2(q),|111\\rangle\\}.\n$$\n\n是否对每个正实数 $q$，都存在 $\\mathbb C^2$ 中的单位向量 $a,b,c$，使得 $a\\otimes b\\otimes c\\in S_q$，且对 $\\\\mathbb C^2$ 中任意三个单位向量 $a',b',c'$ 都有下列不等式？\n\n$$\n\\big|\\langle D_1(q),a'\\otimes b'\\otimes c'\\rangle\\big|\n\\le \\big|\\langle D_1(q),a\\otimes b\\otimes c\\rangle\\big|.\n$$",
+          "statement": "在三量子比特希尔伯特空间 $(\\mathbb C^2)^{\\otimes 3}$ 中，记 $|0\\rangle=|\\downarrow\\rangle$、$|1\\rangle=|\\uparrow\\rangle$。对每个正实数 $q$，定义单激发和双激发 q-Dicke 向量\n\n$$\n\\begin{aligned}\nD_1(q)&=\\frac{\\sqrt q\\,|001\\rangle+|010\\rangle+q^{-1/2}|100\\rangle}{\\sqrt{q+1+q^{-1}}},\\\\\nD_2(q)&=\\frac{\\sqrt q\\,|011\\rangle+|101\\rangle+q^{-1/2}|110\\rangle}{\\sqrt{q+1+q^{-1}}}.\n\\end{aligned}\n$$\n\n记 q-对称子空间为\n\n$$\nS_q=\\operatorname{span}_{\\mathbb C}\\{|000\\rangle,D_1(q),D_2(q),|111\\rangle\\}.\n$$\n\n是否对每个正实数 $q$，都存在 $\\mathbb C^2$ 中的单位向量 $a,b,c$，使得 $a\\otimes b\\otimes c\\in S_q$，且对 $\\mathbb C^2$ 中任意三个单位向量 $a',b',c'$ 都有下列不等式？\n\n$$\n\\big|\\langle D_1(q),a'\\otimes b'\\otimes c'\\rangle\\big|\n\\le \\big|\\langle D_1(q),a\\otimes b\\otimes c\\rangle\\big|.\n$$",
           "title": "Ballesteros 等人关于三量子比特单激发 q-Dicke 态最近乘积态的猜想",
           "value": "本题检验在求三量子比特单激发 q-Dicke 态的最大乘积态重叠时，能否把搜索范围缩到 q-对称子空间。"
         }
@@ -34,8 +34,8 @@
         "locator": "arXiv:2503.23554v3, §VIII.A, “Entanglement of q-symmetric states,” p. 29, the paragraph following Eq. (128), starting at “If we conjecture that a similar relation holds for arbitrary q-Dicke states”. This target is its three-qubit, one-excitation instance.",
         "path": "README.md",
         "prior_credit": "Ballesteros, Gutierrez-Sagredo, de Ramón, and Relancio pose the general conjecture in the cited v3 preprint. TrureTuring issue #21970 records the three-qubit, one-excitation formulation. The cited Lean declaration refutes that instance at q=4.",
-        "revision": "3ed9fd00b7d1f5d48f7e5cc569e8dcd26ded23eb",
-        "sha256": "8a16e43991efd53612d1b5dadd2e5be25478288bb5068ad64e68640231d37c16"
+        "revision": "df0d8198957b957b2bba2763fd86866ffba985f9",
+        "sha256": "bcb2bb4a806f4e938a8ec9b9f95dd5b214966b870dbf74f1fa27e3703a160559"
       },
       "state": "preparing",
       "target_digest": "bcd818ce026c38e09626cfc8e4b2f73574de19e448f9c67e9503725a9197f197"
