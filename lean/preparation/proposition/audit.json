@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each local index is either zero or one. Pure basis tensors with any of the eight triples remain allowed, including those with zero coordinates.",
+      "clause": "ambient-and-product",
+      "conclusion": "The product vector has coefficient a_i b_j c_k on the basis ket labelled i,j,k, which implements the ordinary tensor product in Eq. (125).",
+      "definitions": "The two basis states use down as index zero and up as index one. Lean labels the tensor basis by three consecutive Fin 2 indices.",
+      "dependencies": "EuclideanSpace with its standard basis and WithLp.toLp 2 realize the finite Hilbert space and tensor coefficients in the frozen coordinate model.",
+      "hypotheses": "The calculation uses the standard basis of the complex local spaces. The paper imposes unit norm on each factor separately for the optimization.",
+      "nonvacuity": "The product map sends the unit basis factors with indices zero, zero and one to the nonzero basis vector labelled 001.",
+      "quantifiers": "For each parameter, the candidate and comparison factors all range over three copies of the two-dimensional complex Hilbert space.",
+      "scope_and_credit": "The bit labelling follows the spin basis in Example 5 on page 15. The interpretation of product vectors follows Eq. (125) on page 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q equal to one all three numerator coefficients equal one, and the common normalizing denominator becomes the square root of three.",
+      "clause": "dicke-vectors",
+      "conclusion": "Lean places the corresponding normalized coefficients at the six specified basis indices and sets each other coefficient of the respective state to zero.",
+      "definitions": "Equation (61) puts the coefficients sqrt(q), 1 and 1/sqrt(q) on 001, 010 and 100. Equation (62) puts them on 011, 101 and 110.",
+      "dependencies": "The vector formulas use the q-number in Eq. (45), the ordered spin triples in Eqs. (61)–(62), and the usual embedding of real coefficients into the complex numbers.",
+      "hypotheses": "Positive q gives a nonzero real square root and a positive denominator. Eq. (45) specializes to [3]_q = q + 1 + q^{-1} with the stated extension at one.",
+      "nonvacuity": "Each support contains three distinct basis vectors. The sum of the three squared numerator coefficients is q + 1 + q^{-1}, which is positive.",
+      "quantifiers": "The formulas define one vector for each excitation count of one and two, for every real deformation parameter q greater than zero.",
+      "scope_and_credit": "The frozen symbols D_1 and D_2 denote the paper’s three-qubit kets with one and two excitations from Example 5. The overlap objective uses the first of them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q equal to one the generators specialize to the ordinary three-qubit Dicke basis, including both endpoint states.",
+      "clause": "q-symmetric-span",
+      "conclusion": "Membership is in the full q-symmetric subspace. Lean encodes this with Submodule.span over the four vectors.",
+      "definitions": "The vectors for zero and three excitations are 000 and 111, respectively. The middle two generators are the normalized Dicke vectors defined above.",
+      "dependencies": "The span is the one in the sentence following Eq. (63). Lean uses EuclideanSpace.single for the endpoint kets in the same basis.",
+      "hypotheses": "The span uses the same parameter q and tensor basis order as the Dicke vectors. The scalar field of the tensor space and its span is complex.",
+      "nonvacuity": "The span contains the normalized product vectors 000 and 111 for every allowed q because those vectors appear among its generators.",
+      "quantifiers": "For each admissible q, the span is taken over all complex linear combinations of the four displayed generators.",
+      "scope_and_credit": "The definition is taken from Example 5, page 15. The registered instance asks for membership of the maximizing product in this subspace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes q = 1 and admits positive parameters on both sides of one. The implication imposes the assertion exactly for q greater than zero.",
+      "clause": "parameter-and-witness",
+      "conclusion": "The existential triple must simultaneously satisfy the global comparison and yield a product in the q-symmetric span.",
+      "definitions": "Each witness is a complex two-dimensional vector. Its tensor product is encoded by prod and the same triple is used in both conjuncts.",
+      "dependencies": "The target conjoins IsClosestProduct with membership in symQ. Page 29 gives the conjectural restriction and page 28 specifies the comparison family.",
+      "hypotheses": "Each factor must have ordinary norm one. The positive domain comes from the fixed positive-real reading and includes the undeformed value q = 1.",
+      "nonvacuity": "The admissible parameter domain contains one and four. At each q there are normalized product candidates in the span, such as the ket 000.",
+      "quantifiers": "The statement universally quantifies over real q with 0 < q and then existentially quantifies a triple for that parameter.",
+      "scope_and_credit": "The four paper authors give the general conjecture after Eq. (128). TrureTuring issue #21970 fixes this choice of three qubits, one excitation and positive real q.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit factors may have zero coordinates or arbitrary complex phases. These choices preserve the norm constraints and are included in the comparisons.",
+      "clause": "ordinary-inner-product-and-unit-factors",
+      "conclusion": "The witness overlap is compared using the ordinary Hermitian inner product and its complex modulus, as in Eq. (124).",
+      "definitions": "The EuclideanSpace norm is the standard complex Euclidean norm on each factor. The scalar objective is the norm of the ordinary complex inner product.",
+      "dependencies": "The frozen objective uses inner ℂ from the standard Euclidean space together with ordinary complex norm. The separate product Q is defined in Eq. (107).",
+      "hypotheses": "Eqs. (124)–(125) use the overlap with normalized local factors. The ordinary unit constraints carry through to the Lean candidate and comparison vectors.",
+      "nonvacuity": "Unit coordinate basis vectors are available as factors. Their products have norm one in the standard complex tensor product.",
+      "quantifiers": "Each of the three candidate factors is unit, and the implication testing each competing triple applies when all three competing factors are unit.",
+      "scope_and_credit": "The convention follows the opening of §VIII.A, page 28, and the normalization sentence following Eq. (125). The passage on Q starts on page 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes the witness itself and every tied competitor. Both sides use the overlap modulus throughout the positive-q domain.",
+      "clause": "global-overlap-maximum",
+      "conclusion": "The inequality places the competing modulus on the left and the witness modulus on the right, expressing attainment of a global maximum and allowing ties.",
+      "definitions": "The two scalar quantities are ordinary overlap moduli of D_1(q) with the primed and unprimed products, respectively.",
+      "dependencies": "The comparison follows the maximization over normalized factors in Eqs. (124)–(125). The span condition comes from the conjectural restriction on page 29.",
+      "hypotheses": "Only the witness carries the q-symmetric membership condition in the conjunction. The competing product can use any triple of unit factors.",
+      "nonvacuity": "The competition includes the normalized product 001. The witness is itself in the comparison family once its norm conjuncts hold.",
+      "quantifiers": "After the witness has been chosen for a given q, every triple of unit local vectors is tested by the displayed weak inequality.",
+      "scope_and_credit": "The Lean proposition expresses the affirmative existence claim posed by the paper for this instance. The fixed TrureTuring result separately proves its negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 1 both inverse terms are well-defined and the normalization is the square root of three. Zero lies outside the positive domain.",
+      "clause": "undeformed-parameter",
+      "conclusion": "The same formulas and closest-product condition specialize at q = 1 to the ordinary three-qubit Dicke setting.",
+      "definitions": "The Dicke vectors use explicit square roots and inversion. At q = 1 the scalar q-number in the denominator equals three.",
+      "dependencies": "The boundary specialization uses the convention on page 11 and the explicit Dicke vector definitions in the frozen Lean target.",
+      "hypotheses": "The sole restriction on q in the target is strict positivity. The extension [3]_1 = 3 follows the convention after Eq. (45).",
+      "nonvacuity": "The value one is a concrete permitted input and its normalized tensor basis products are available for comparison.",
+      "quantifiers": "The universal quantifier includes the real value one because the hypothesis demands positivity and one satisfies that predicate.",
+      "scope_and_credit": "The ordinary Dicke maximization discussed around Eq. (126) motivates the conjecture. The fixed TrureTuring disproof uses the different admissible value four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3f40f7eb1fbbae5486b388d26ced657021f393f539ff31dae5ebb9b5e4f55df7",
+  "repository": "lean4human/L4H-20261210-015119-3300-BallesterosQDickeThreeQubitClosestProduct",
+  "reviewer_operation": "site-review-hiUNF211BiJEk_-18NbcH0aUHfah90f8JaNDI9NS9iQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the complex tensor space and spin labelling, both normalized Dicke vectors, the full four-vector complex span, the positive real parameter and the ordinary Hilbert space convention. The target preserves all these data and the order of the quantifiers. It asks for existence of a unit-factor product in the span with overlap modulus dominating every product of three unit factors. Together Eqs. (45), (61)–(63), (124)–(125) and the paragraph following Eq. (128) supply the data and conjecture for the three-qubit one-excitation instance identified by issue #21970.",
+  "source_digest": "bcb2bb4a806f4e938a8ec9b9f95dd5b214966b870dbf74f1fa27e3703a160559",
+  "target_id": "proposition"
+}

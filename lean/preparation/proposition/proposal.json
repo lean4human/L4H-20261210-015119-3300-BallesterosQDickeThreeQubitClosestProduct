@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the three-qubit Hilbert space $(\\mathbb C^2)^{\\otimes 3}$, write $|0\\rangle=|\\downarrow\\rangle$ and $|1\\rangle=|\\uparrow\\rangle$.",
+      "id": "ambient-and-product",
+      "lean_fragment": "noncomputable def QDickeClosestProductTarget.prod (a b c : EuclideanSpace ℂ (Fin 2)) :\n    EuclideanSpace ℂ (Fin 2 × Fin 2 × Fin 2) :=\n  WithLp.toLp 2 fun p => a p.1 * b p.2.1 * c p.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nD_1(q)&=\\frac{\\sqrt q\\,|001\\rangle+|010\\rangle+q^{-1/2}|100\\rangle}{\\sqrt{q+1+q^{-1}}},\\\\\nD_2(q)&=\\frac{\\sqrt q\\,|011\\rangle+|101\\rangle+q^{-1/2}|110\\rangle}{\\sqrt{q+1+q^{-1}}}.\n\\end{aligned}\n$$",
+      "id": "dicke-vectors",
+      "lean_fragment": "noncomputable def QDickeClosestProductTarget.dicke1 (q : ℝ) : EuclideanSpace ℂ (Fin 2 × Fin 2 × Fin 2) :=\n  WithLp.toLp 2 fun p =>\n    (if p = (0, 0, 1) then (Real.sqrt q : ℂ)\n     else if p = (0, 1, 0) then 1\n     else if p = (1, 0, 0) then (Real.sqrt q : ℂ)⁻¹ else 0) /\n      (Real.sqrt (q + 1 + q⁻¹) : ℂ)\n\nnoncomputable def QDickeClosestProductTarget.dicke2 (q : ℝ) : EuclideanSpace ℂ (Fin 2 × Fin 2 × Fin 2) :=\n  WithLp.toLp 2 fun p =>\n    (if p = (0, 1, 1) then (Real.sqrt q : ℂ)\n     else if p = (1, 0, 1) then 1\n     else if p = (1, 1, 0) then (Real.sqrt q : ℂ)⁻¹ else 0) /\n      (Real.sqrt (q + 1 + q⁻¹) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The q-symmetric subspace is\n\n$$\nS_q=\\operatorname{span}_{\\mathbb C}\\{|000\\rangle,D_1(q),D_2(q),|111\\rangle\\}.\n$$",
+      "id": "q-symmetric-span",
+      "lean_fragment": "noncomputable def QDickeClosestProductTarget.symQ (q : ℝ) : Submodule ℂ (EuclideanSpace ℂ (Fin 2 × Fin 2 × Fin 2)) :=\n  Submodule.span ℂ {EuclideanSpace.single (0, 0, 0) 1,\n    QDickeClosestProductTarget.dicke1 q, QDickeClosestProductTarget.dicke2 q, EuclideanSpace.single (1, 1, 1) 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $q>0$, do there exist unit vectors $a,b,c$ in $\\mathbb C^2$ such that $a\\otimes b\\otimes c\\in S_q$ and the following inequality holds for every triple of unit vectors $a',b',c'$ in $\\mathbb C^2$?",
+      "id": "parameter-and-witness",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q : ℝ, 0 < q → ∃ a b c,\n    QDickeClosestProductTarget.IsClosestProduct q a b c ∧\n      QDickeClosestProductTarget.prod a b c ∈ QDickeClosestProductTarget.symQ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All local factors use the standard complex Euclidean norm, and the overlap uses the ordinary Hermitian inner product on $(\\mathbb C^2)^{\\otimes 3}$.",
+      "id": "ordinary-inner-product-and-unit-factors",
+      "lean_fragment": "def QDickeClosestProductTarget.IsClosestProduct (q : ℝ) (a b c : EuclideanSpace ℂ (Fin 2)) : Prop :=\n  ‖a‖ = 1 ∧ ‖b‖ = 1 ∧ ‖c‖ = 1 ∧\n    ∀ a' b' c' : EuclideanSpace ℂ (Fin 2), ‖a'‖ = 1 → ‖b'‖ = 1 → ‖c'‖ = 1 →\n      ‖inner ℂ (QDickeClosestProductTarget.dicke1 q) (QDickeClosestProductTarget.prod a' b' c')‖ ≤\n        ‖inner ℂ (QDickeClosestProductTarget.dicke1 q) (QDickeClosestProductTarget.prod a b c)‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\big|\\langle D_1(q),a'\\otimes b'\\otimes c'\\rangle\\big|\n\\le \\big|\\langle D_1(q),a\\otimes b\\otimes c\\rangle\\big|.\n$$",
+      "id": "global-overlap-maximum",
+      "lean_fragment": "    ∀ a' b' c' : EuclideanSpace ℂ (Fin 2), ‖a'‖ = 1 → ‖b'‖ = 1 → ‖c'‖ = 1 →\n      ‖inner ℂ (QDickeClosestProductTarget.dicke1 q) (QDickeClosestProductTarget.prod a' b' c')‖ ≤\n        ‖inner ℂ (QDickeClosestProductTarget.dicke1 q) (QDickeClosestProductTarget.prod a b c)‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same formulas cover the undeformed value $q=1$.",
+      "id": "undeformed-parameter",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q : ℝ, 0 < q → ∃ a b c,\n    QDickeClosestProductTarget.IsClosestProduct q a b c ∧\n      QDickeClosestProductTarget.prod a b c ∈ QDickeClosestProductTarget.symQ q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df0d8198957b957b2bba2763fd86866ffba985f9",
+  "reading": {
+    "en": {
+      "contribution": "This Lean target isolates the three-qubit state with one excitation and asks whether, for every positive real deformation parameter, a globally closest product lies in the q-symmetric span.",
+      "credit": "Angel Ballesteros, Ivan Gutierrez-Sagredo, Jose de Ramón, and J. Javier Relancio pose the general conjecture in arXiv:2503.23554v3. TrureTuring issue #21970 records this instance, and the fixed TrureTuring declaration gives its refutation at q = 4.",
+      "motivation": "Ordinary symmetric states can simplify geometric entanglement calculations. The paper asks whether the same restriction to symmetry can be used for q-Dicke states.",
+      "statement": "In the three-qubit Hilbert space $(\\mathbb C^2)^{\\otimes 3}$, write $|0\\rangle=|\\downarrow\\rangle$ and $|1\\rangle=|\\uparrow\\rangle$. For each real $q>0$, define the one- and two-excitation q-Dicke vectors\n\n$$\n\\begin{aligned}\nD_1(q)&=\\frac{\\sqrt q\\,|001\\rangle+|010\\rangle+q^{-1/2}|100\\rangle}{\\sqrt{q+1+q^{-1}}},\\\\\nD_2(q)&=\\frac{\\sqrt q\\,|011\\rangle+|101\\rangle+q^{-1/2}|110\\rangle}{\\sqrt{q+1+q^{-1}}}.\n\\end{aligned}\n$$\n\nThe q-symmetric subspace is\n\n$$\nS_q=\\operatorname{span}_{\\mathbb C}\\{|000\\rangle,D_1(q),D_2(q),|111\\rangle\\}.\n$$\n\nFor every real $q>0$, do there exist unit vectors $a,b,c$ in $\\mathbb C^2$ such that $a\\otimes b\\otimes c\\in S_q$ and the following inequality holds for every triple of unit vectors $a',b',c'$ in $\\mathbb C^2$?\n\n$$\n\\big|\\langle D_1(q),a'\\otimes b'\\otimes c'\\rangle\\big|\n\\le \\big|\\langle D_1(q),a\\otimes b\\otimes c\\rangle\\big|.\n$$",
+      "title": "Ballesteros et al.’s q-Dicke closest-product conjecture for three qubits and one excitation"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定三量子比特单激发态，询问对每个正实形变参数，能否在 q-对称子空间内取得对全部单位局部因子的最大重叠模。",
+      "credit": "Angel Ballesteros、Ivan Gutierrez-Sagredo、Jose de Ramón 和 J. Javier Relancio 在 arXiv:2503.23554v3 提出一般猜想。TrureTuring issue #21970 登记本特例，固定的 TrureTuring 定理用 q = 4 否证该特例。",
+      "motivation": "普通对称态的对称性可以简化几何纠缠量的计算。作者询问 q-Dicke 态的最近乘积态是否也能取在其 q-对称子空间内。",
+      "statement": "在三量子比特希尔伯特空间 $(\\mathbb C^2)^{\\otimes 3}$ 中，记 $|0\\rangle=|\\downarrow\\rangle$、$|1\\rangle=|\\uparrow\\rangle$。对每个正实数 $q$，定义单激发和双激发 q-Dicke 向量\n\n$$\n\\begin{aligned}\nD_1(q)&=\\frac{\\sqrt q\\,|001\\rangle+|010\\rangle+q^{-1/2}|100\\rangle}{\\sqrt{q+1+q^{-1}}},\\\\\nD_2(q)&=\\frac{\\sqrt q\\,|011\\rangle+|101\\rangle+q^{-1/2}|110\\rangle}{\\sqrt{q+1+q^{-1}}}.\n\\end{aligned}\n$$\n\n记 q-对称子空间为\n\n$$\nS_q=\\operatorname{span}_{\\mathbb C}\\{|000\\rangle,D_1(q),D_2(q),|111\\rangle\\}.\n$$\n\n是否对每个正实数 $q$，都存在 $\\mathbb C^2$ 中的单位向量 $a,b,c$，使得 $a\\otimes b\\otimes c\\in S_q$，且对 $\\mathbb C^2$ 中任意三个单位向量 $a',b',c'$ 都有下列不等式？\n\n$$\n\\big|\\langle D_1(q),a'\\otimes b'\\otimes c'\\rangle\\big|\n\\le \\big|\\langle D_1(q),a\\otimes b\\otimes c\\rangle\\big|.\n$$",
+      "title": "Ballesteros 等人关于三量子比特单激发 q-Dicke 态最近乘积态的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015119-3300-BallesterosQDickeThreeQubitClosestProduct",
+  "review_scope": {
+    "boundary_cases": "At q = 1 the denominator is sqrt(3) and the generators reduce to the ordinary Dicke basis. The target uses q > 0, ensuring that inversion and normalization are well-defined throughout the admissible domain.",
+    "correspondence": {
+      "conclusion": "For each admissible q the target requires a unit-factor product in the q-symmetric span whose ordinary overlap modulus with the one-excitation state is at least that of every unit-factor product.",
+      "correspondence": "The frozen EuclideanSpace model indexes the tensor basis by three Fin 2 coordinates. The coefficients, complex span, ordinary overlap and order of universal and existential quantifiers agree with the manuscript and its paper specialization.",
+      "definitions": "Eqs. (45), (61)–(63), the span sentence in Example 5 and Eq. (125) fix the q-number, the two middle Dicke states, the four generators of the subspace and the tensor of local factors.",
+      "hypotheses": "The deformation parameter is positive and real, including the undeformed limit. Each of the three complex local factors is unit for the witness and each competitor, with the standard norm as in the optimization following Eq. (125).",
+      "reviewer": "site-review-hiUNF211BiJEk_-18NbcH0aUHfah90f8JaNDI9NS9iQ",
+      "scope": "The registered positive assertion concerns exactly three qubits and one excitation. The original contains the general conjecture and discusses analytic entanglement values separately. The fixed TrureTuring declaration refutes the registered assertion.",
+      "source_statement": "The paragraph following Eq. (128) in arXiv:2503.23554v3, §VIII.A, p. 29 extends the preceding closest-product assertion conjecturally to arbitrary q-Dicke states. The registered question takes the instance fixed in issue #21970."
+    },
+    "dependencies": "Target.lean imports Mathlib for complex Euclidean spaces, the standard inner product, square roots and the complex submodule span. The pinned TrureTuring refutation is a separate proof citation.",
+    "domains": "The witness and comparison factors lie in the standard complex Euclidean space of dimension two. Their product and the q-symmetric span lie in the complex Euclidean space indexed by three binary coordinates.",
+    "nonvacuity": "Positive real parameters exist. Products of three unit basis vectors provide competitors, and 000 and 111 are products in the q-symmetric span for each admissible parameter. The target tests whether optimality and subspace membership are attained together.",
+    "preparer": "site-publication-df0d8198957b957b2bba2763fd86866ffba985f9",
+    "reviewer": "site-review-hiUNF211BiJEk_-18NbcH0aUHfah90f8JaNDI9NS9iQ",
+    "source_sha256": "bcb2bb4a806f4e938a8ec9b9f95dd5b214966b870dbf74f1fa27e3703a160559",
+    "target_digest": "bcd818ce026c38e09626cfc8e4b2f73574de19e448f9c67e9503725a9197f197"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Angel Ballesteros",
+      "Ivan Gutierrez-Sagredo",
+      "Jose de Ramón",
+      "J. Javier Relancio"
+    ],
+    "locator": "arXiv:2503.23554v3, §VIII.A, “Entanglement of q-symmetric states,” p. 29, the paragraph following Eq. (128), starting at “If we conjecture that a similar relation holds for arbitrary q-Dicke states”. This target is its three-qubit, one-excitation instance.",
+    "path": "README.md",
+    "prior_credit": "Ballesteros, Gutierrez-Sagredo, de Ramón, and Relancio pose the general conjecture in the cited v3 preprint. TrureTuring issue #21970 records the three-qubit, one-excitation formulation. The cited Lean declaration refutes that instance at q=4.",
+    "revision": "df0d8198957b957b2bba2763fd86866ffba985f9",
+    "sha256": "bcb2bb4a806f4e938a8ec9b9f95dd5b214966b870dbf74f1fa27e3703a160559"
+  },
+  "source_digest": "bcb2bb4a806f4e938a8ec9b9f95dd5b214966b870dbf74f1fa27e3703a160559",
+  "sources": {
+    "README.md": {
+      "sha256": "bcb2bb4a806f4e938a8ec9b9f95dd5b214966b870dbf74f1fa27e3703a160559"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def QDickeClosestProductTarget.dicke1 (q : ℝ) : EuclideanSpace ℂ (Fin 2 × Fin 2 × Fin 2) :=\n  WithLp.toLp 2 fun p =>\n    (if p = (0, 0, 1) then (Real.sqrt q : ℂ)\n     else if p = (0, 1, 0) then 1\n     else if p = (1, 0, 0) then (Real.sqrt q : ℂ)⁻¹ else 0) /\n      (Real.sqrt (q + 1 + q⁻¹) : ℂ)\n\nnoncomputable def QDickeClosestProductTarget.dicke2 (q : ℝ) : EuclideanSpace ℂ (Fin 2 × Fin 2 × Fin 2) :=\n  WithLp.toLp 2 fun p =>\n    (if p = (0, 1, 1) then (Real.sqrt q : ℂ)\n     else if p = (1, 0, 1) then 1\n     else if p = (1, 1, 0) then (Real.sqrt q : ℂ)⁻¹ else 0) /\n      (Real.sqrt (q + 1 + q⁻¹) : ℂ)\n\nnoncomputable def QDickeClosestProductTarget.symQ (q : ℝ) : Submodule ℂ (EuclideanSpace ℂ (Fin 2 × Fin 2 × Fin 2)) :=\n  Submodule.span ℂ {EuclideanSpace.single (0, 0, 0) 1,\n    QDickeClosestProductTarget.dicke1 q, QDickeClosestProductTarget.dicke2 q, EuclideanSpace.single (1, 1, 1) 1}\n\nnoncomputable def QDickeClosestProductTarget.prod (a b c : EuclideanSpace ℂ (Fin 2)) :\n    EuclideanSpace ℂ (Fin 2 × Fin 2 × Fin 2) :=\n  WithLp.toLp 2 fun p => a p.1 * b p.2.1 * c p.2.2\n\ndef QDickeClosestProductTarget.IsClosestProduct (q : ℝ) (a b c : EuclideanSpace ℂ (Fin 2)) : Prop :=\n  ‖a‖ = 1 ∧ ‖b‖ = 1 ∧ ‖c‖ = 1 ∧\n    ∀ a' b' c' : EuclideanSpace ℂ (Fin 2), ‖a'‖ = 1 → ‖b'‖ = 1 → ‖c'‖ = 1 →\n      ‖inner ℂ (QDickeClosestProductTarget.dicke1 q) (QDickeClosestProductTarget.prod a' b' c')‖ ≤\n        ‖inner ℂ (QDickeClosestProductTarget.dicke1 q) (QDickeClosestProductTarget.prod a b c)‖\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℝ, 0 < q → ∃ a b c,\n    QDickeClosestProductTarget.IsClosestProduct q a b c ∧\n      QDickeClosestProductTarget.prod a b c ∈ QDickeClosestProductTarget.symQ q\n",
+    "state": "preparing",
+    "target_digest": "bcd818ce026c38e09626cfc8e4b2f73574de19e448f9c67e9503725a9197f197"
+  },
+  "target_id": "proposition"
+}
